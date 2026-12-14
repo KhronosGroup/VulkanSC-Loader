@@ -423,29 +423,30 @@ jobs:
                 compiler: [ clang, clang-cl ]
                 config: [ Debug, Release ]
         steps:
-          - uses: actions/checkout@v7
-          - uses: actions/setup-python@v6
-            with:
-              python-version: '3.11'
-          - run: python3 -m pip install pyparsing
-          - uses: ilammy/msvc-dev-cmd@v1
-          - uses: TheMrMilchmann/setup-msvc-dev@v4
-            with:
-              arch: x64
-          - run: |
-              cmake -S. -B build `
-              -D CMAKE_C_COMPILER=${{matrix.compiler}} `
-              -D CMAKE_CXX_COMPILER=${{matrix.compiler}} `
-              -D UPDATE_DEPS=ON `
-              -D CMAKE_BUILD_TYPE=${{matrix.config}} `
-              -D CMAKE_C_COMPILER_LAUNCHER=ccache `
-              -D CMAKE_CXX_COMPILER_LAUNCHER=ccache `
-              -D BUILD_WERROR=ON `
-              -D BUILD_TESTS=ON `
-              -G Ninja
-          - run: cmake --build build/
-          - run: ctest --parallel --output-on-failure --test-dir build/
-          - run: cmake --install build --prefix build/install
+          - run: echo "FIXME Clang is broken currently, needs https://github.com/actions/runner-images/pull/15370 to reach the runners to re-enable"
+          # - uses: actions/checkout@v7
+          # - uses: actions/setup-python@v6
+          #   with:
+          #     python-version: '3.11'
+          # - run: python3 -m pip install pyparsing
+          # - uses: ilammy/msvc-dev-cmd@v1
+          # - uses: TheMrMilchmann/setup-msvc-dev@v4
+          #   with:
+          #     arch: x64
+          # - run: |
+          #     cmake -S. -B build `
+          #     -D CMAKE_C_COMPILER=${{matrix.compiler}} `
+          #     -D CMAKE_CXX_COMPILER=${{matrix.compiler}} `
+          #     -D UPDATE_DEPS=ON `
+          #     -D CMAKE_BUILD_TYPE=${{matrix.config}} `
+          #     -D CMAKE_C_COMPILER_LAUNCHER=ccache `
+          #     -D CMAKE_CXX_COMPILER_LAUNCHER=ccache `
+          #     -D BUILD_WERROR=ON `
+          #     -D BUILD_TESTS=ON `
+          #     -G Ninja
+          # - run: cmake --build build/
+          # - run: ctest --parallel --output-on-failure --test-dir build/
+          # - run: cmake --install build --prefix build/install
 
     mingw:
         # windows is 2x expensive to run on GitHub machines, so only run if we know something else simple passed as well

@@ -539,6 +539,26 @@ VKAPI_ATTR void VKAPI_CALL loader_init_device_extension_dispatch_table(struct lo
     // ---- VK_EXT_color_write_enable extension commands
     table->CmdSetColorWriteEnableEXT = (PFN_vkCmdSetColorWriteEnableEXT)gdpa(dev, "vkCmdSetColorWriteEnableEXT");
 
+    // ---- VK_EXT_extended_dynamic_state3 extension commands
+    table->CmdSetDepthClampEnableEXT = (PFN_vkCmdSetDepthClampEnableEXT)gdpa(dev, "vkCmdSetDepthClampEnableEXT");
+    table->CmdSetPolygonModeEXT = (PFN_vkCmdSetPolygonModeEXT)gdpa(dev, "vkCmdSetPolygonModeEXT");
+    table->CmdSetRasterizationSamplesEXT = (PFN_vkCmdSetRasterizationSamplesEXT)gdpa(dev, "vkCmdSetRasterizationSamplesEXT");
+    table->CmdSetSampleMaskEXT = (PFN_vkCmdSetSampleMaskEXT)gdpa(dev, "vkCmdSetSampleMaskEXT");
+    table->CmdSetAlphaToCoverageEnableEXT = (PFN_vkCmdSetAlphaToCoverageEnableEXT)gdpa(dev, "vkCmdSetAlphaToCoverageEnableEXT");
+    table->CmdSetAlphaToOneEnableEXT = (PFN_vkCmdSetAlphaToOneEnableEXT)gdpa(dev, "vkCmdSetAlphaToOneEnableEXT");
+    table->CmdSetLogicOpEnableEXT = (PFN_vkCmdSetLogicOpEnableEXT)gdpa(dev, "vkCmdSetLogicOpEnableEXT");
+    table->CmdSetColorBlendEnableEXT = (PFN_vkCmdSetColorBlendEnableEXT)gdpa(dev, "vkCmdSetColorBlendEnableEXT");
+    table->CmdSetColorBlendEquationEXT = (PFN_vkCmdSetColorBlendEquationEXT)gdpa(dev, "vkCmdSetColorBlendEquationEXT");
+    table->CmdSetColorWriteMaskEXT = (PFN_vkCmdSetColorWriteMaskEXT)gdpa(dev, "vkCmdSetColorWriteMaskEXT");
+    table->CmdSetTessellationDomainOriginEXT = (PFN_vkCmdSetTessellationDomainOriginEXT)gdpa(dev, "vkCmdSetTessellationDomainOriginEXT");
+    table->CmdSetConservativeRasterizationModeEXT = (PFN_vkCmdSetConservativeRasterizationModeEXT)gdpa(dev, "vkCmdSetConservativeRasterizationModeEXT");
+    table->CmdSetExtraPrimitiveOverestimationSizeEXT = (PFN_vkCmdSetExtraPrimitiveOverestimationSizeEXT)gdpa(dev, "vkCmdSetExtraPrimitiveOverestimationSizeEXT");
+    table->CmdSetDepthClipEnableEXT = (PFN_vkCmdSetDepthClipEnableEXT)gdpa(dev, "vkCmdSetDepthClipEnableEXT");
+    table->CmdSetSampleLocationsEnableEXT = (PFN_vkCmdSetSampleLocationsEnableEXT)gdpa(dev, "vkCmdSetSampleLocationsEnableEXT");
+    table->CmdSetColorBlendAdvancedEXT = (PFN_vkCmdSetColorBlendAdvancedEXT)gdpa(dev, "vkCmdSetColorBlendAdvancedEXT");
+    table->CmdSetLineRasterizationModeEXT = (PFN_vkCmdSetLineRasterizationModeEXT)gdpa(dev, "vkCmdSetLineRasterizationModeEXT");
+    table->CmdSetLineStippleEnableEXT = (PFN_vkCmdSetLineStippleEnableEXT)gdpa(dev, "vkCmdSetLineStippleEnableEXT");
+
     // ---- VK_NV_external_sci_sync2 extension commands
 #if defined(VK_USE_PLATFORM_SCI)
     table->CreateSemaphoreSciSyncPoolNV = (PFN_vkCreateSemaphoreSciSyncPoolNV)gdpa(dev, "vkCreateSemaphoreSciSyncPoolNV");
@@ -2181,6 +2201,62 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
             if (!strcmp(name, "CmdSetColorWriteEnableEXT")) return (void *)table->CmdSetColorWriteEnableEXT;
             break;
 
+        // ---- VK_EXT_extended_dynamic_state3 extension commands
+        case 0x2023a31du:
+            if (!strcmp(name, "CmdSetDepthClampEnableEXT")) return (void *)table->CmdSetDepthClampEnableEXT;
+            break;
+        case 0xead2dc11u:
+            if (!strcmp(name, "CmdSetPolygonModeEXT")) return (void *)table->CmdSetPolygonModeEXT;
+            break;
+        case 0x40d2368au:
+            if (!strcmp(name, "CmdSetRasterizationSamplesEXT")) return (void *)table->CmdSetRasterizationSamplesEXT;
+            break;
+        case 0x8074bbbau:
+            if (!strcmp(name, "CmdSetSampleMaskEXT")) return (void *)table->CmdSetSampleMaskEXT;
+            break;
+        case 0x436cf4cau:
+            if (!strcmp(name, "CmdSetAlphaToCoverageEnableEXT")) return (void *)table->CmdSetAlphaToCoverageEnableEXT;
+            break;
+        case 0x88aa9b78u:
+            if (!strcmp(name, "CmdSetAlphaToOneEnableEXT")) return (void *)table->CmdSetAlphaToOneEnableEXT;
+            break;
+        case 0xfdc1a750u:
+            if (!strcmp(name, "CmdSetLogicOpEnableEXT")) return (void *)table->CmdSetLogicOpEnableEXT;
+            break;
+        case 0xef84fefbu:
+            if (!strcmp(name, "CmdSetColorBlendEnableEXT")) return (void *)table->CmdSetColorBlendEnableEXT;
+            break;
+        case 0xa2683bf4u:
+            if (!strcmp(name, "CmdSetColorBlendEquationEXT")) return (void *)table->CmdSetColorBlendEquationEXT;
+            break;
+        case 0xabff6022u:
+            if (!strcmp(name, "CmdSetColorWriteMaskEXT")) return (void *)table->CmdSetColorWriteMaskEXT;
+            break;
+        case 0x69b05a7du:
+            if (!strcmp(name, "CmdSetTessellationDomainOriginEXT")) return (void *)table->CmdSetTessellationDomainOriginEXT;
+            break;
+        case 0x75d3a4bfu:
+            if (!strcmp(name, "CmdSetConservativeRasterizationModeEXT")) return (void *)table->CmdSetConservativeRasterizationModeEXT;
+            break;
+        case 0x9b4dd0e5u:
+            if (!strcmp(name, "CmdSetExtraPrimitiveOverestimationSizeEXT")) return (void *)table->CmdSetExtraPrimitiveOverestimationSizeEXT;
+            break;
+        case 0xde0cc9cau:
+            if (!strcmp(name, "CmdSetDepthClipEnableEXT")) return (void *)table->CmdSetDepthClipEnableEXT;
+            break;
+        case 0xa2d6a90du:
+            if (!strcmp(name, "CmdSetSampleLocationsEnableEXT")) return (void *)table->CmdSetSampleLocationsEnableEXT;
+            break;
+        case 0x91cd4248u:
+            if (!strcmp(name, "CmdSetColorBlendAdvancedEXT")) return (void *)table->CmdSetColorBlendAdvancedEXT;
+            break;
+        case 0x0bd058f0u:
+            if (!strcmp(name, "CmdSetLineRasterizationModeEXT")) return (void *)table->CmdSetLineRasterizationModeEXT;
+            break;
+        case 0xe0af9de6u:
+            if (!strcmp(name, "CmdSetLineStippleEnableEXT")) return (void *)table->CmdSetLineStippleEnableEXT;
+            break;
+
         // ---- VK_NV_external_sci_sync2 extension commands
 #if defined(VK_USE_PLATFORM_SCI)
         case 0xb880962bu:
@@ -3546,6 +3622,144 @@ VKAPI_ATTR void VKAPI_CALL CmdSetColorWriteEnableEXT(
 }
 
 
+// ---- VK_EXT_extended_dynamic_state3 extension trampoline/terminators
+
+VKAPI_ATTR void VKAPI_CALL CmdSetDepthClampEnableEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkBool32                                    depthClampEnable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetDepthClampEnableEXT");
+    disp->CmdSetDepthClampEnableEXT(commandBuffer, depthClampEnable);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetPolygonModeEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkPolygonMode                               polygonMode) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetPolygonModeEXT");
+    disp->CmdSetPolygonModeEXT(commandBuffer, polygonMode);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetRasterizationSamplesEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkSampleCountFlagBits                       rasterizationSamples) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetRasterizationSamplesEXT");
+    disp->CmdSetRasterizationSamplesEXT(commandBuffer, rasterizationSamples);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetSampleMaskEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkSampleCountFlagBits                       samples,
+    const VkSampleMask*                         pSampleMask) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetSampleMaskEXT");
+    disp->CmdSetSampleMaskEXT(commandBuffer, samples, pSampleMask);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetAlphaToCoverageEnableEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkBool32                                    alphaToCoverageEnable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetAlphaToCoverageEnableEXT");
+    disp->CmdSetAlphaToCoverageEnableEXT(commandBuffer, alphaToCoverageEnable);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetAlphaToOneEnableEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkBool32                                    alphaToOneEnable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetAlphaToOneEnableEXT");
+    disp->CmdSetAlphaToOneEnableEXT(commandBuffer, alphaToOneEnable);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetLogicOpEnableEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkBool32                                    logicOpEnable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetLogicOpEnableEXT");
+    disp->CmdSetLogicOpEnableEXT(commandBuffer, logicOpEnable);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetColorBlendEnableEXT(
+    VkCommandBuffer                             commandBuffer,
+    uint32_t                                    firstAttachment,
+    uint32_t                                    attachmentCount,
+    const VkBool32*                             pColorBlendEnables) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetColorBlendEnableEXT");
+    disp->CmdSetColorBlendEnableEXT(commandBuffer, firstAttachment, attachmentCount, pColorBlendEnables);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetColorBlendEquationEXT(
+    VkCommandBuffer                             commandBuffer,
+    uint32_t                                    firstAttachment,
+    uint32_t                                    attachmentCount,
+    const VkColorBlendEquationEXT*              pColorBlendEquations) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetColorBlendEquationEXT");
+    disp->CmdSetColorBlendEquationEXT(commandBuffer, firstAttachment, attachmentCount, pColorBlendEquations);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetColorWriteMaskEXT(
+    VkCommandBuffer                             commandBuffer,
+    uint32_t                                    firstAttachment,
+    uint32_t                                    attachmentCount,
+    const VkColorComponentFlags*                pColorWriteMasks) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetColorWriteMaskEXT");
+    disp->CmdSetColorWriteMaskEXT(commandBuffer, firstAttachment, attachmentCount, pColorWriteMasks);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetTessellationDomainOriginEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkTessellationDomainOrigin                  domainOrigin) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetTessellationDomainOriginEXT");
+    disp->CmdSetTessellationDomainOriginEXT(commandBuffer, domainOrigin);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetConservativeRasterizationModeEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkConservativeRasterizationModeEXT          conservativeRasterizationMode) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetConservativeRasterizationModeEXT");
+    disp->CmdSetConservativeRasterizationModeEXT(commandBuffer, conservativeRasterizationMode);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetExtraPrimitiveOverestimationSizeEXT(
+    VkCommandBuffer                             commandBuffer,
+    float                                       extraPrimitiveOverestimationSize) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetExtraPrimitiveOverestimationSizeEXT");
+    disp->CmdSetExtraPrimitiveOverestimationSizeEXT(commandBuffer, extraPrimitiveOverestimationSize);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetDepthClipEnableEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkBool32                                    depthClipEnable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetDepthClipEnableEXT");
+    disp->CmdSetDepthClipEnableEXT(commandBuffer, depthClipEnable);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetSampleLocationsEnableEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkBool32                                    sampleLocationsEnable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetSampleLocationsEnableEXT");
+    disp->CmdSetSampleLocationsEnableEXT(commandBuffer, sampleLocationsEnable);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetColorBlendAdvancedEXT(
+    VkCommandBuffer                             commandBuffer,
+    uint32_t                                    firstAttachment,
+    uint32_t                                    attachmentCount,
+    const VkColorBlendAdvancedEXT*              pColorBlendAdvanced) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetColorBlendAdvancedEXT");
+    disp->CmdSetColorBlendAdvancedEXT(commandBuffer, firstAttachment, attachmentCount, pColorBlendAdvanced);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetLineRasterizationModeEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkLineRasterizationModeEXT                  lineRasterizationMode) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetLineRasterizationModeEXT");
+    disp->CmdSetLineRasterizationModeEXT(commandBuffer, lineRasterizationMode);
+}
+
+VKAPI_ATTR void VKAPI_CALL CmdSetLineStippleEnableEXT(
+    VkCommandBuffer                             commandBuffer,
+    VkBool32                                    stippledLineEnable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetLineStippleEnableEXT");
+    disp->CmdSetLineStippleEnableEXT(commandBuffer, stippledLineEnable);
+}
+
+
 // ---- VK_NV_external_sci_sync2 extension trampoline/terminators
 
 #if defined(VK_USE_PLATFORM_SCI)
@@ -4178,6 +4392,116 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
         case 0x2151479au:
             if (!strcmp("vkCmdSetColorWriteEnableEXT", name)) {
                 *addr = (void *)CmdSetColorWriteEnableEXT;
+                return true;
+            }
+            break;
+
+        // ---- VK_EXT_extended_dynamic_state3 extension commands
+        case 0x70c3dc4cu:
+            if (!strcmp("vkCmdSetDepthClampEnableEXT", name)) {
+                *addr = (void *)CmdSetDepthClampEnableEXT;
+                return true;
+            }
+            break;
+        case 0xc2274b7eu:
+            if (!strcmp("vkCmdSetPolygonModeEXT", name)) {
+                *addr = (void *)CmdSetPolygonModeEXT;
+                return true;
+            }
+            break;
+        case 0xcb2e03afu:
+            if (!strcmp("vkCmdSetRasterizationSamplesEXT", name)) {
+                *addr = (void *)CmdSetRasterizationSamplesEXT;
+                return true;
+            }
+            break;
+        case 0x84362607u:
+            if (!strcmp("vkCmdSetSampleMaskEXT", name)) {
+                *addr = (void *)CmdSetSampleMaskEXT;
+                return true;
+            }
+            break;
+        case 0xf1aeece5u:
+            if (!strcmp("vkCmdSetAlphaToCoverageEnableEXT", name)) {
+                *addr = (void *)CmdSetAlphaToCoverageEnableEXT;
+                return true;
+            }
+            break;
+        case 0x0267c1a9u:
+            if (!strcmp("vkCmdSetAlphaToOneEnableEXT", name)) {
+                *addr = (void *)CmdSetAlphaToOneEnableEXT;
+                return true;
+            }
+            break;
+        case 0xe515737fu:
+            if (!strcmp("vkCmdSetLogicOpEnableEXT", name)) {
+                *addr = (void *)CmdSetLogicOpEnableEXT;
+                return true;
+            }
+            break;
+        case 0x708b5766u:
+            if (!strcmp("vkCmdSetColorBlendEnableEXT", name)) {
+                *addr = (void *)CmdSetColorBlendEnableEXT;
+                return true;
+            }
+            break;
+        case 0xe944ce11u:
+            if (!strcmp("vkCmdSetColorBlendEquationEXT", name)) {
+                *addr = (void *)CmdSetColorBlendEquationEXT;
+                return true;
+            }
+            break;
+        case 0x0bb69c73u:
+            if (!strcmp("vkCmdSetColorWriteMaskEXT", name)) {
+                *addr = (void *)CmdSetColorWriteMaskEXT;
+                return true;
+            }
+            break;
+        case 0x8b317d1cu:
+            if (!strcmp("vkCmdSetTessellationDomainOriginEXT", name)) {
+                *addr = (void *)CmdSetTessellationDomainOriginEXT;
+                return true;
+            }
+            break;
+        case 0x124bf5b0u:
+            if (!strcmp("vkCmdSetConservativeRasterizationModeEXT", name)) {
+                *addr = (void *)CmdSetConservativeRasterizationModeEXT;
+                return true;
+            }
+            break;
+        case 0xc7b6d34cu:
+            if (!strcmp("vkCmdSetExtraPrimitiveOverestimationSizeEXT", name)) {
+                *addr = (void *)CmdSetExtraPrimitiveOverestimationSizeEXT;
+                return true;
+            }
+            break;
+        case 0xebe3b851u:
+            if (!strcmp("vkCmdSetDepthClipEnableEXT", name)) {
+                *addr = (void *)CmdSetDepthClipEnableEXT;
+                return true;
+            }
+            break;
+        case 0xc8b1e79au:
+            if (!strcmp("vkCmdSetSampleLocationsEnableEXT", name)) {
+                *addr = (void *)CmdSetSampleLocationsEnableEXT;
+                return true;
+            }
+            break;
+        case 0x80112225u:
+            if (!strcmp("vkCmdSetColorBlendAdvancedEXT", name)) {
+                *addr = (void *)CmdSetColorBlendAdvancedEXT;
+                return true;
+            }
+            break;
+        case 0x7d324e7bu:
+            if (!strcmp("vkCmdSetLineRasterizationModeEXT", name)) {
+                *addr = (void *)CmdSetLineRasterizationModeEXT;
+                return true;
+            }
+            break;
+        case 0xd5f83099u:
+            if (!strcmp("vkCmdSetLineStippleEnableEXT", name)) {
+                *addr = (void *)CmdSetLineStippleEnableEXT;
                 return true;
             }
             break;
